@@ -2,6 +2,14 @@
 
 `GetLiveAward` 是一个用于抢 Bilibili 直播奖励的桌面工具，支持扫码登录、多链接并发、自动重登和日志记录。
 
+## Rust + Tauri v2 重构版
+
+新的轻量版本位于 [`tauri-app/`](tauri-app/README.md)，使用 Rust + Tauri v2 + 原生 HTML/CSS/JS 实现，保留原版扫码登录、并发领取、重试与日志能力。发布时只需携带约 4.4 MiB 的单文件 `getliveaward.exe`（放到任意目录即可运行）。
+
+- 新版使用说明、业务逻辑核对与构建方式见 [`tauri-app/README.md`](tauri-app/README.md)。
+- 原 Python 版本及 `core/`、`ui/` 源码保留在仓库根目录，供对照与回退。
+- 新版把 Cookie 与日志保存在 exe 同目录的 `data/`；如果把 exe 放到仓库根目录，可以直接复用原版的 `data/`。
+
 
 ## 项目介绍
 

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GetLiveAward</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-win" id="appWin">
+    <header class="titlebar" id="titlebar" title="拖动移动窗口 · 右键可最小化或退出">
+      <div class="brand">
+        <span class="dot-status" id="statusDot" aria-hidden="true"></span>
+        <span>GetLiveAward</span>
+      </div>
+      <div class="win-actions">
+        <button type="button" class="icon-btn" id="pinBtn" title="窗口置顶" aria-label="窗口置顶" aria-pressed="false">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="clearBtn" title="清空任务列表" aria-label="清空任务列表">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="win-body">
+      <section id="loginView" class="hidden" aria-label="扫码登录">
+        <div class="qr-card">
+          <div class="qr-box" id="qrBox" aria-label="哔哩哔哩扫码登录二维码">
+            <span class="qr-placeholder" id="qrPlaceholder">正在生成二维码…</span>
+          </div>
+          <div class="qr-copy">
+            <div class="qr-hint" id="qrHint" role="status" aria-live="polite">请使用哔哩哔哩 App 扫码登录</div>
+            <div class="qr-sub">Cookie 仅保存在本地 data/ 目录</div>
+          </div>
+          <button type="button" class="btn-ghost qr-refresh" id="refreshQrBtn">刷新二维码</button>
+        </div>
+      </section>
+
+      <section id="mainView" class="hidden" aria-label="任务列表">
+        <div class="account-row">
+          <div class="account-left">
+            <div class="avatar" id="avatar">B</div>
+            <span class="account-name" id="accountName">B站用户</span>
+            <span class="account-tag" id="accountTag">有效</span>
+          </div>
+          <div class="account-actions">
+            <button type="button" class="text-link small-link" id="dataDirBtn" title="打开本地数据目录">数据</button>
+            <button type="button" class="text-link" id="logoutBtn">退出</button>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <input type="text" class="url-input" id="urlInput" placeholder="粘贴活动链接，回车添加" autocomplete="off" spellcheck="false" aria-label="活动链接">
+          <button type="button" class="btn-add" id="addBtn" title="添加链接" aria-label="添加链接">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          </button>
+        </div>
+
+        <div class="quick-row">
+          <span id="countText">待执行 0 条</span>
+          <span class="hint-text">支持粘贴多条链接</span>
+        </div>
+
+        <div id="listWrap">
+          <div class="task-list" id="taskList"></div>
+          <div class="empty-state" id="emptyState">暂无链接，粘贴 B 站直播激励领取页地址即可开始</div>
+        </div>
+
+        <div class="pill-summary" id="pillSummary">
+          <span id="pillText">已就绪 · 0 条任务</span>
+          <button type="button" class="text-link accent-link" id="expandPillBtn">查看列表</button>
+        </div>
+
+        <button type="button" class="btn-primary" id="startBtn" disabled>全部开始</button>
+      </section>
+    </main>
+
+    <footer class="win-footer">
+      <div class="footer-bar">
+        <button type="button" class="log-toggle" id="logToggle" aria-expanded="false" title="展开或收起运行日志">
+          <span class="log-preview" id="logPreview">就绪</span>
+          <svg id="logChevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+          </svg>
+        </button>
+        <div class="footer-mini">
+          <button type="button" class="mini-link" id="themeBtn" title="切换明暗主题">深色</button>
+          <button type="button" class="mini-link" id="narrowBtn" title="切换 280px 超窄模式">超窄</button>
+        </div>
+      </div>
+      <div class="log-drawer" id="logDrawer">
+        <div class="log-tools">
+          <span>运行日志</span>
+          <div>
+            <button type="button" id="copyLogBtn">复制</button>
+            <button type="button" id="clearLogBtn">清空</button>
+          </div>
+        </div>
+        <div class="log-list" id="logList"></div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="win-menu hidden" id="winMenu" role="menu" aria-label="窗口菜单">
+    <button type="button" role="menuitem" id="menuMinimize">最小化</button>
+    <button type="button" role="menuitem" id="menuQuit" class="danger">退出 GetLiveAward</button>
+  </div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>

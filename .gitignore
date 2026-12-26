@@ -31,6 +31,11 @@ nuitka-crash-report.xml
 # Runtime data (contains sensitive cookies and local logs)
 data/
 
+# Rust / Tauri
+tauri-app/src-tauri/target/
+tauri-app/node_modules/
+tauri-app/src-tauri/gen/schemas/
+
 # OS files
 .DS_Store
 Thumbs.db
